@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Physics • Disc playground</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e8f4f4;background:#091319;font:15px/1.45 system-ui,sans-serif}
+main{width:min(1120px,93%);margin:0 auto 30px}
+header,section,.bar,.stat,.fields,label,footer{display:flex;align-items:center}
+header{height:76px;gap:12px;border-bottom:1px solid #29363e;font-size:19px;letter-spacing:-.7px;font-weight:680}
+.logo{width:32px;height:32px;background:repeating-linear-gradient(115deg,#c1fa79 0 6px,transparent 6px 9px);clip-path:polygon(47% 4%,58% 4%,100% 92%,0 92%)}
+.version,small,.stat{font:12px ui-monospace,monospace;letter-spacing:.03em;color:#93acb6}
+.version{margin-left:auto}
+.bar,footer,.stat,label{justify-content:space-between}
+.bar{margin:26px 0 18px;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(23px,3vw,34px);line-height:1.15;letter-spacing:-1.3px;margin:0}
+button,select{font:inherit;font-weight:550;font-size:14px;color:inherit;cursor:pointer;background:#17262e;border:1px solid #30424c;border-radius:10px;padding:10px 15px}
+button:hover,select:hover{border-color:#bafa83}button:focus-visible,canvas:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #bafa83;outline-offset:3px}
+#fire{background:#c1fa79;color:#112118;border-color:transparent;font-weight:700}
+button:disabled{opacity:.48;cursor:default}
+section{align-items:stretch;gap:16px}
+.field{flex:1;min-width:0;align-self:center}
+canvas{display:block;width:100%;border-radius:24px;cursor:crosshair;touch-action:none;box-shadow:0 12px 30px #0003}
+aside{display:flex;flex-direction:column;gap:18px;width:242px;background:#101e26;padding:21px;border:1px solid #263840;border-radius:20px;justify-content:center}
+label{font-weight:550;font-size:14px}output{color:#c1fa79;font:14px ui-monospace,monospace}
+input{display:block;width:100%;margin:12px 0 0;accent-color:#c1fa79;cursor:pointer}
+.fields{gap:9px;justify-content:space-between;flex-wrap:wrap} .fields button{flex:1;padding:10px}
+#fire{width:100%}.stat{gap:6px;flex-wrap:wrap;border-top:1px solid #2a3840;padding-top:16px}
+.stat b{color:#eff9ff;font-size:16px}
+footer{color:#adc2cb;font-size:14px;gap:12px;flex-wrap:wrap;margin-top:18px}
+#state{color:#c1fa79;font-weight:600}
+@media(max-width:850px){section{flex-direction:column}aside{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.fields{grid-column:1/-1} .fields #fire{width:auto;flex:1.35}.stat{grid-column:1/-1}
+footer{margin-top:12px}header{height:56px}.bar{margin:16px 0}canvas{border-radius:15px}}
+@media(max-width:500px){aside{gap:16px;padding:14px}label,output{font-size:13px}select{font-size:13px;padding:9px}.fields button{font-size:13px;padding:10px 4px}small{font-size:11px}footer{font-size:13px}h1{font-size:22px}}
+</style>
+</head>
+<body><main>
+<header><span class="logo"></span>Atlas Physics<span class="version">v0.1.0 · 60 Hz</span></header>
+<div class="bar"><h1>Disc playground</h1>
+<select id="scene" aria-label="Experiment"><option>Break shot</option><option>Bank shot</option><option>Head-on</option></select></div>
+<section>
+<div class="field"><canvas id="board" width="1600" height="1000" tabindex="0" aria-label="Drag back from any disc to shoot. Arrow keys adjust the selected disc's aim and power. Enter shoots."></canvas></div>
+<aside>
+<div><label for="power">Power <output id="opower"></output></label><input id="power" type="range" min="1" max="100" value="86"></div>
+<div><label for="angle">Angle <output id="oangle"></output></label><input id="angle" type="range" min="-180" max="180" value="0"></div>
+<div><label for="wall">Wall bounce <output id="owall"></output></label><input id="wall" type="range" min="0" max="100" value="85"></div>
+<div><label for="drag">Speed loss / tick <output id="odrag"></output></label><input id="drag" type="range" min="0" max="8" step="0.5" value="1.5"></div>
+<div class="fields"><button id="fire">Shoot</button><button id="replay" disabled>Replay</button><button id="reset">Reset</button></div>
+<div class="stat"><span>Hits <b id="hits">0</b></span><span>Speed <b id="speed">0</b> px/s</span></div>
+</aside>
+</section>
+<footer><span>Drag back from any disc and release. The dots predict its path.</span><span id="state" role="status">Ready</span></footer>
+</main><script type="module" src="./play.js"></script></body></html>

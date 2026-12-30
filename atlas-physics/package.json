@@ -1,0 +1,13 @@
+{
+  "name": "atlas-physics",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Small fixed-step 2D disc simulation with swept contacts and replayable shots.",
+  "type": "module",
+  "exports": "./src/atlas.js",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node scripts/build.mjs"
+  }
+}
