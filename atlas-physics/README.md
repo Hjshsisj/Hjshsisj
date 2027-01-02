@@ -2,6 +2,10 @@
 
 A dependency-free JavaScript library for simulating discs on a rectangular table. Aim a shot, preview its path in a copy of the simulation, and replay it from the same starting state. Works in a browser or Node.js.
 
+## Related game: Atlas Rush
+
+[Play Atlas Rush — free online ricochet game](https://atlas-rush.atlas-rush-game.workers.dev/). A browser-based competitive disc football game from the same developer, with pull-and-release aiming, wall rebounds and international 1v1 matches.
+
 ## Try a shot
 
 Download [atlas-demo.html](./atlas-demo.html) and open it locally in a browser. It includes the library and needs no server, accounts or network connection.
